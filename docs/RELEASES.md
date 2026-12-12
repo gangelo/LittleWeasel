@@ -13,10 +13,6 @@ The dependency audit has no known vulnerabilities, GitHub reports no open
 Dependabot alerts, and CodeQL has no open findings. Dependency PRs #43–#45 were
 superseded and closed after the merged fixes were verified.
 
-Readability: largest new function is `DictionaryCreatorService#with_dictionary_source`,
-12 source lines. The main review concerns were shared-source metadata ownership and
-scoped failure rollback. Existing readability limits and test assertions remain intact.
-
 The published package was checked against the built package and installed in a fresh
 isolated environment for a public API smoke test. Ruby 3.2 and Active Support below
 8.1.4.1 are no longer supported; see [the changelog](../CHANGELOG.md).

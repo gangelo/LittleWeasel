@@ -2,5 +2,5 @@
 
 # The version of this gem
 module LittleWeasel
-  VERSION = '7.0.0'
+  VERSION = '7.0.1'
 end
