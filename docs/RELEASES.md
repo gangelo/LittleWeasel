@@ -1,18 +1,26 @@
 # LittleWeasel releases
 
-## 7.0.1 — prepared for publication
+## 7.0.1 — December 12, 2026
 
-This patch removes private development files from the distributed gem. Publication
-is pending; the version, lockfile, packaging rules, and release notes are prepared.
+This patch removes private development files from the distributed gem. The published
+package checksum matches the qualified build.
 
+- Published gem: [LittleWeasel 7.0.1](https://rubygems.org/gems/LittleWeasel/versions/7.0.1).
+- Released commit: [`ed696f8209469c49dc397765be4e51bd4799ebc0`](https://github.com/gangelo/LittleWeasel/commit/ed696f8209469c49dc397765be4e51bd4799ebc0).
+- Tag: [`v7.0.1`](https://github.com/gangelo/LittleWeasel/tree/v7.0.1).
 - Packaging changes: [PR #48](https://github.com/gangelo/LittleWeasel/pull/48).
 - Packaging commit: [`46a348776a5e0282900dccddb3f36e39c898a0a9`](https://github.com/gangelo/LittleWeasel/commit/46a348776a5e0282900dccddb3f36e39c898a0a9).
-- Validation: [Ruby matrix and package privacy check](https://github.com/gangelo/LittleWeasel/actions/runs/48981740629), [CodeQL](https://github.com/gangelo/LittleWeasel/actions/runs/48981740709).
+- Validation: [Ruby matrix and package privacy check](https://github.com/gangelo/LittleWeasel/actions/runs/48983086097), [CodeQL](https://github.com/gangelo/LittleWeasel/actions/runs/48983086099).
 
 The package contains 72 allowed files: Ruby library files, README, changelog, and
 license. Editor state and internal development guidance are excluded. Each supported
 Ruby series passes 458 specifications and lint. The privacy guard rejects the old
 7.0.0 package and tracked private-development fixtures, and accepts the cleaned gem.
+
+The SHA-256 checksum is `300f5337cd5c0be84d79a0fd2d105f4b3135243c1cf4e030b7914433cfc150b4`.
+The exact published version was installed from RubyGems.org into a fresh isolated
+environment. Its checksum, archive allowlist, public API, preprocessor/cache behavior,
+and packaged README/changelog passed verification on Ruby 4.0.10.
 
 The historical 7.0.0 package and Git history still contain the old development files.
 
