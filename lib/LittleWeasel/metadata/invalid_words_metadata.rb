@@ -62,21 +62,19 @@ module LittleWeasel
         end
       end
 
-      # rubocop: disable Lint/UnusedMethodArgument
+      # rubocop: disable-next Lint/UnusedMethodArgument
       def init(params: nil)
         dictionary_metadata_service.init(metadata_key: metadata_key)
         self.metadata = Services::InvalidWordsService.new(dictionary_words).execute
         self
       end
-      # rubocop: enable Lint/UnusedMethodArgument
 
-      # rubocop: disable Lint/UnusedMethodArgument
+      # rubocop: disable-next Lint/UnusedMethodArgument
       def refresh(params: nil)
         refresh_local_metadata
         init unless metadata.present?
         self
       end
-      # rubocop: enable Lint/UnusedMethodArgument
 
       # This method is called when a word is being searched in the
       # dictionary.

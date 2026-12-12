@@ -27,8 +27,12 @@ module LittleWeasel
       end
 
       def execute
-        dictionary_cache_service.init
-        dictionary_metadata_service.class.init dictionary_metadata: dictionary_metadata
+        cache_service = dictionary_cache_service
+        dictionary_id = cache_service.dictionary_id
+        cache_service.init
+        unless cache_service.dictionary_referenced?(dictionary_id: dictionary_id)
+          dictionary_metadata.delete(dictionary_id)
+        end
       end
     end
   end

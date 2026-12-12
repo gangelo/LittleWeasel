@@ -85,7 +85,7 @@ module LittleWeasel
       def preprocessed_words(word:)
         word_preprocessors.map do |word_preprocessor|
           word_preprocessor.preprocess(word).tap do |processed_word|
-            word = processed_word.preprocessed_word
+            word = processed_word.preprocessed_word if processed_word.preprocessed?
           end
         end
       end
@@ -94,8 +94,7 @@ module LittleWeasel
       # preprocessed words. The final preprocessed word is the word that has
       # passed through all the word preprocessors.
       def preprocessed_word(word:)
-        preprocessed_words = self.preprocessed_words word: word
-        preprocessed_words.max_by(&:preprocessor_order).preprocessed_word unless preprocessed_words.blank?
+        preprocess(word: word).preprocessed_word
       end
 
       private

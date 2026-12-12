@@ -105,11 +105,14 @@ module LittleWeasel
       end
 
       def dictionary_id
-        dictionary_cache_service.dictionary_id
+        # Metadata belongs to the source, even if its original key is removed
+        # while another key still references that source.
+        @dictionary_id ||= dictionary_cache_service.dictionary_id
+        @dictionary_id if dictionary_cache_service.dictionary_referenced?(dictionary_id: @dictionary_id)
       end
 
       def dictionary_id!
-        dictionary_cache_service.dictionary_id!
+        dictionary_id || dictionary_cache_service.dictionary_id!
       end
     end
   end

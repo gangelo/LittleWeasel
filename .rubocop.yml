@@ -1,10 +1,10 @@
-require:
+plugins:
   - rubocop-performance
   - rubocop-rspec
 
 AllCops:
   SuggestExtensions: false
-  TargetRubyVersion: 3.0.1
+  TargetRubyVersion: 3.3
   NewCops: enable
   Exclude:
     - '.git/**/*'
@@ -127,7 +127,7 @@ Metrics/MethodLength:
 Metrics/PerceivedComplexity:
   Max: 10
 
-NestedGroups:
+RSpec/NestedGroups:
   Max: 4
 
 # Naming/FileName:

@@ -281,7 +281,7 @@ namespace :bm do
     puts 'DictionaryKey test'
     Benchmark.ips do |x|
       x.report('DictionaryKey') do
-        DictionaryKey.key(language: :en, region: :us, tag: :tag)
+        LittleWeasel::DictionaryKey.key(language: :en, region: :us, tag: :tag)
       end
     end
   rescue StandardError => e

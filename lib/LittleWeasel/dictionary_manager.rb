@@ -51,10 +51,8 @@ module LittleWeasel
         word_preprocessors: word_preprocessors).from_memory_source dictionary_words: dictionary_words
     end
 
-    # Removes any and all traces of the dictionary associated with the
-    # dictionary key from the dictionary cache - the Dictionary object, file
-    # reference and any metadata associated with the dictionary are completely
-    # removed from the dictionary cache.
+    # Removes this key's reference. The dictionary and its metadata remain
+    # available until the final reference to their shared source is removed.
     def kill_dictionary(dictionary_key:)
       validate_dictionary_key dictionary_key: dictionary_key
 

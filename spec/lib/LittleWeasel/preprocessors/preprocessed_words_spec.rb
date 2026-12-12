@@ -8,6 +8,14 @@ RSpec.describe LittleWeasel::Preprocessors::PreprocessedWords, type: :module do
   let(:original_word) { 'word' }
   let(:preprocessed_words) {}
 
+  it 'accepts nil when directly checking for applied preprocessing' do
+    expect(described_class.preprocessed?(preprocessed_words: nil)).to be false
+  end
+
+  it 'returns nil when directly querying an absent preprocessing list' do
+    expect(described_class.preprocessed_word(preprocessed_words: nil)).to be_nil
+  end
+
   # .new
   describe '.new' do
     it 'instantiates an object' do

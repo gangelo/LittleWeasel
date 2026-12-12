@@ -1,6 +1,6 @@
 [![Ruby](https://github.com/gangelo/LittleWeasel/actions/workflows/ruby.yml/badge.svg)](https://github.com/gangelo/LittleWeasel/actions/workflows/ruby.yml)
-[![GitHub version](http://badge.fury.io/gh/gangelo%2FLittleWeasel.svg?version=6)](https://badge.fury.io/gh/gangelo%2FLittleWeasel)
-[![Gem Version](https://badge.fury.io/rb/LittleWeasel.svg?version=6)](https://badge.fury.io/rb/LittleWeasel)
+[![GitHub version](http://badge.fury.io/gh/gangelo%2FLittleWeasel.svg?version=7)](https://badge.fury.io/gh/gangelo%2FLittleWeasel)
+[![Gem Version](https://badge.fury.io/rb/LittleWeasel.svg?version=7)](https://badge.fury.io/rb/LittleWeasel)
 [![](http://ruby-gem-downloads-badge.herokuapp.com/LittleWeasel?type=total)](http://www.rubydoc.info/gems/LittleWeasel/)
 [![Documentation](http://img.shields.io/badge/docs-rdoc.info-blue.svg)](http://www.rubydoc.info/gems/LittleWeasel/)
 [![Report Issues](https://img.shields.io/badge/report-issues-red.svg)](https://github.com/gangelo/LittleWeasel/issues)
@@ -10,6 +10,8 @@
 
 ## Table of Contents
 - [About LittleWeasel](#about-littleweasel)
+  * [Requirements](#requirements)
+  * [Upgrading to 7.0](#upgrading-to-70)
   * [Usage](#usage)
   * [Creating Dictionaries](#creating-dictionaries)
     + [Creating a Dictionary from Memory](#creating-a-dictionary-from-memory)
@@ -21,6 +23,8 @@
     + [Word filters and word preprocessors working together example...](#word-filters-and-word-preprocessors-working-together-example)
   * [Rake Tasks](#rake-tasks)
   * [Installation](#installation)
+  * [Development](#development)
+  * [Releasing](#releasing)
   * [Contributing](#contributing)
   * [License](#license)
 
@@ -35,7 +39,43 @@ LittleWeasel provides other features as well:
 * Dictionaries created from files on disk are cached; their words and metadata are shared across dictionary instances that share the same dictionary key.
 * Dictionaries can have observable, metadata objects attached to them which are notified when a word or word block is being evaluated; therefore, metadata about the dictionary, words, etc. can be gathered and used. For example, LittleWeasel uses a LittleWeasel::Metadata::InvalidWordsMetadata metadata object that caches and keeps track of the total bytes of invalid words searched against the dictionary. If the total bytes of invalid words exceeds what is set in the configuration, caching of invalid words ceases. You can create your own metadata objects to gather and use your own metadata.
 
+## Requirements
+
+LittleWeasel 7 supports CRuby 3.3, 3.4, and 4.0 (`>= 3.3, < 4.1`). Use the
+latest patch release of your series. GitHub Actions tests all three series.
+Development uses Ruby 4.0.10 and Bundler 4.0.20 or newer within 4.x.
+
+Active Support must be `>= 8.1.4.1, < 9.0`. Applications pinned to Rails or
+Active Support 7.x or 8.0.x must upgrade those dependencies before using
+LittleWeasel 7. The `observer` gem remains a runtime dependency.
+
+## Upgrading to 7.0
+
+- Upgrade Ruby and Active Support to meet the requirements above, then run
+  `bundle update LittleWeasel` in your application.
+- Disabled or nonmatching preprocessors now preserve the current word. The final
+  result is the last applied stage at the greatest order; equal-order stages
+  preserve their execution sequence. An all-disabled chain reports no preprocessing.
+- Killing a dictionary removes its key and preserves unrelated dictionaries and
+  their metadata. A source shared through cache references survives until its
+  final reference is removed. `Dictionary#detached?` reflects whether the object
+  is still cached under any reference.
+- A failed dictionary creation rolls back its new source reservation, so the key
+  can be retried. Existing dictionaries and shared metadata remain intact.
+- Invalid-word cache recounts remain numeric at and above the byte limit and use
+  encoded bytes. New invalid words are cached only when they fit the configured
+  limit; existing cached words remain searchable.
+- SimpleCov reporting has been removed. RSpec and RuboCop remain the test and
+  code quality checks. See [CHANGELOG.md](CHANGELOG.md) for dependency fixes.
+
 ## Usage
+
+Load the gem and initialize its configuration before creating dictionaries:
+
+```ruby
+require 'LittleWeasel'
+LittleWeasel.configure { |config| config.reset }
+```
 
 At its most basic level, there are three (3) steps to using LittleWeasel:
 1. Create a **LittleWeasel::Dictionary** object.
@@ -388,6 +428,44 @@ And then execute:
 Or install it yourself as:
 
     $ gem install LittleWeasel
+
+## Development
+
+Use the Ruby version in `.ruby-version`, then run:
+
+```sh
+bundle install
+bundle exec rake
+bundle exec bundle-audit check --update
+bundle exec yard doc --no-output --no-save
+```
+
+The default Rake task runs the complete RSpec suite and RuboCop. CI also audits
+the lockfile, checks API documentation, builds the gem, and runs CodeQL.
+Development and release standards are in [the quality review guide](docs/ai/QUALITY_REVIEW.md).
+The README examples can also be exercised with the `word_results:*` and
+`block_results:*` Rake tasks listed above.
+
+## Releasing
+
+1. **Qualify the release**
+   - Update the version and changelog, validate the package, and merge the reviewed
+     release changes after the Ruby matrix and security checks pass.
+   - Verify the release version and tag are unused on RubyGems and GitHub.
+2. **Build and publish**
+   - Build from the qualified `main` commit with
+     `gem build LittleWeasel.gemspec --output /path/to/LittleWeasel-7.0.0.gem`.
+   - Inspect the package contents and metadata, install and smoke-test it in an
+     isolated environment, and tag that exact commit as `v7.0.0`.
+   - Publish the verified package with `gem push /path/to/LittleWeasel-7.0.0.gem`,
+     completing RubyGems authentication or MFA when requested.
+3. **Verify publication**
+   - Install the exact published version in a fresh environment and check its
+     public API, requirements, and release tag. Record the released commit and
+     RubyGems link in repository documentation.
+
+The Bundler `rake release` task also pushes Git commits and tags. Use it only
+when those side effects are intended and every release prerequisite is satisfied.
 
 ## Contributing
 

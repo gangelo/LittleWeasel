@@ -7,7 +7,7 @@ module LittleWeasel
   module Metadata
     # This module defines methods to support objects that manage other objects
     # that manage metadata related to a dictionary/ies.
-    # rubocop: disable Lint/UnusedMethodArgument -- Methods in this module need to keep their argument names because of specs.
+    # rubocop: disable-next Lint/UnusedMethodArgument -- Methods in this module need to keep their argument names because of specs.
     module Metadatable
       def self.included(base)
         base.extend ClassMethods
@@ -32,23 +32,15 @@ module LittleWeasel
       #
       # This method should be chainable (return self).
       #
-      # @example
-      #
-      # . # Example of a root-level dictionary metadata object (e.g.
-      # . # Metadata::DictionaryMetadata)
-      #   def init(_params: nil)
+      # @example Initializing a root metadata object
+      #   def init(params: nil)
       #     self.metadata = {}
       #     notify action: :init
       #     refresh_local_metadata
-      #     unless count_observers.zero? || metadata.present?
-      #       raise 'Observers were called to #init but the dictionary cache metadata was not initialized'
-      #     end
-      #
       #     self
       #   end
       #
-      # . # Example of a metadata observable object (e.g.
-      # . # Metadata::InvalidWords::InvalidWordsMetadata)
+      # @example Initializing an invalid-word metadata observer
       #   def init(params: nil)
       #     self.metadata = Services::InvalidWordsService.new(dictionary_words).execute
       #     self
@@ -128,6 +120,5 @@ module LittleWeasel
         raise Errors::MustOverrideError
       end
     end
-    # rubocop: enable Lint/UnusedMethodArgument
   end
 end
