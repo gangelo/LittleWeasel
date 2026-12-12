@@ -8,6 +8,13 @@ checks during development and the full affected gates at that checkpoint. Reopen
 checks when a change invalidates their evidence. Preserve unrelated work, existing
 owner approvals, test assertions, and unresolved findings.
 
+## Main branch approval
+
+Every commit or push to `main`, and every merge into `main`, requires Gene's
+separate, explicit approval. Approval to start work, publish a gem, or run checks
+does not grant that approval. Prepare changes on a feature branch and leave the PR
+available for Gene to review before requesting approval to merge.
+
 ## Code quality
 
 Use sound general programming practices and idiomatic Ruby compatible with every
