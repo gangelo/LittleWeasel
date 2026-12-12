@@ -1,5 +1,21 @@
 # LittleWeasel releases
 
+## 7.0.1 — prepared for publication
+
+This patch removes private development files from the distributed gem. Publication
+is pending; the version, lockfile, packaging rules, and release notes are prepared.
+
+- Packaging changes: [PR #48](https://github.com/gangelo/LittleWeasel/pull/48).
+- Packaging commit: [`46a348776a5e0282900dccddb3f36e39c898a0a9`](https://github.com/gangelo/LittleWeasel/commit/46a348776a5e0282900dccddb3f36e39c898a0a9).
+- Validation: [Ruby matrix and package privacy check](https://github.com/gangelo/LittleWeasel/actions/runs/48981740629), [CodeQL](https://github.com/gangelo/LittleWeasel/actions/runs/48981740709).
+
+The package contains 72 allowed files: Ruby library files, README, changelog, and
+license. Editor state and internal development guidance are excluded. Each supported
+Ruby series passes 458 specifications and lint. The privacy guard rejects the old
+7.0.0 package and tracked private-development fixtures, and accepts the cleaned gem.
+
+The historical 7.0.0 package and Git history still contain the old development files.
+
 ## 7.0.0 — December 12, 2026
 
 - Published gem: [LittleWeasel 7.0.0](https://rubygems.org/gems/LittleWeasel/versions/7.0.0).

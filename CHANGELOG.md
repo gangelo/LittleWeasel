@@ -1,4 +1,4 @@
-### 7.0.1 (unreleased)
+### 7.0.1 2026-12-12
 
 * Packaging privacy
   * Package only Ruby library files, README, changelog, and license.
@@ -8,7 +8,7 @@
 
 ### 7.0.0 2026-12-12
 
-[Published release and commit record](docs/RELEASES.md)
+[Published release and commit record](https://github.com/gangelo/LittleWeasel/blob/main/docs/RELEASES.md)
 
 * Breaking requirements
   * Support CRuby 3.3, 3.4, and 4.0 (`>= 3.3, < 4.1`); remove Ruby 3.2 support.

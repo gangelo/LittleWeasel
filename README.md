@@ -458,16 +458,19 @@ GitHub Actions runs it before a release can be qualified.
 
 ## Releasing
 
+Replace `VERSION` in the examples below with the version in
+`lib/LittleWeasel/version.rb`.
+
 1. **Qualify the release**
    - Update the version and changelog, validate the package, and merge the reviewed
      release changes after the Ruby matrix and security checks pass.
    - Verify the release version and tag are unused on RubyGems and GitHub.
 2. **Build and publish**
    - Build from the qualified `main` commit with
-     `gem build LittleWeasel.gemspec --output /path/to/LittleWeasel-7.0.0.gem`.
+     `gem build LittleWeasel.gemspec --output /path/to/LittleWeasel-VERSION.gem`.
    - Inspect the package contents and metadata, install and smoke-test it in an
-     isolated environment, and tag that exact commit as `v7.0.0`.
-   - Publish the verified package with `gem push /path/to/LittleWeasel-7.0.0.gem`,
+     isolated environment, and tag that exact commit as `vVERSION`.
+   - Publish the verified package with `gem push /path/to/LittleWeasel-VERSION.gem`,
      completing RubyGems authentication or MFA when requested.
 3. **Verify publication**
    - Install the exact published version in a fresh environment and check its
