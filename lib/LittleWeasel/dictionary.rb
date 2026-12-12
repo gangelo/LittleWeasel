@@ -83,12 +83,11 @@ module LittleWeasel
       end
     end
 
-    # This method returns true if this dictionary object is detached from the
-    # dictionary cache; this can happen if the dictionary object is unloaded
-    # from the dictionary cache(DictionaryManager#unload_dictionary) or the
-    # dictionary is killed (DictionaryManager#kill_dictionary).
+    # A shared source remains attached while any key still caches this object.
+    # Keep the original key-based behavior for directly constructed instances.
     def detached?
-      !dictionary_cache_service.dictionary_object?
+      cache_service = dictionary_cache_service
+      !(cache_service.dictionary_object? || cache_service.dictionary_object_cached?(object: self))
     end
 
     # This method returns a count of VALID words in the dictionary.

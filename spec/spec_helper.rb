@@ -1,11 +1,6 @@
 # frozen_string_literal: true
 
 require 'pry-byebug'
-require 'simplecov'
-
-SimpleCov.start do
-  add_filter 'spec'
-end
 
 require File.expand_path("#{File.dirname(__FILE__)}../../lib/LittleWeasel")
 Dir[File.join('.', 'spec/support/**/*.rb')].each do |f|

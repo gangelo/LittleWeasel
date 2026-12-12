@@ -31,7 +31,7 @@ module LittleWeasel
       # Adds a dictionary source. A "dictionary source" specifies the source from which
       # the dictionary ultimately obtains its words.
       #
-      # @param source [String] the dictionary source. This can be a file path
+      # @param dictionary_source [String] the dictionary source. This can be a file path
       # or a memory source indicator to signify that the dictionary was created
       # dynamically from memory.
       def add_dictionary_source(dictionary_source:)

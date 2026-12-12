@@ -11,6 +11,7 @@ require_relative '../modules/dictionary_metadata_servicable'
 require_relative '../modules/dictionary_sourceable'
 require_relative '../preprocessors/word_preprocessor_managable'
 require_relative 'dictionary_file_loader_service'
+require_relative 'dictionary_killer_service'
 
 module LittleWeasel
   module Services
@@ -44,14 +45,15 @@ module LittleWeasel
       end
 
       def from_file_source(file:)
-        add_dictionary_file_source file: file
-        dictionary_words = dictionary_file_loader_service.execute
-        create_dictionary dictionary_words: dictionary_words
+        with_dictionary_source(dictionary_source: file) do
+          create_dictionary dictionary_words: dictionary_file_loader_service.execute
+        end
       end
 
       def from_memory_source(dictionary_words:)
-        add_dictionary_memory_source
-        create_dictionary dictionary_words: dictionary_words
+        with_dictionary_source(dictionary_source: memory_source) do
+          create_dictionary dictionary_words: dictionary_words
+        end
       end
 
       private
@@ -68,26 +70,17 @@ module LittleWeasel
         end
       end
 
-      # Adds a dictionary file source. A "file source" is a file path that
-      # indicates that the dictionary words associated with this dictionary are
-      # located on disk. This file path is used to locate and load the
-      # dictionary words into the dictionary cache for use.
-      #
-      # @param file [String] a file path pointing to the dictionary file to load and use.
-      #
-      # @return returns a reference to self.
-      def add_dictionary_file_source(file:)
-        dictionary_cache_service.add_dictionary_source(dictionary_source: file)
-      end
-
-      # Adds a dictionary memory source. A "memory source" indicates that the
-      # dictionary words associated with this dictionary were created
-      # dynamically and will be located in memory, as opposed to loaded from
-      # a file on disk.
-      #
-      # @return returns a reference to self.
-      def add_dictionary_memory_source
-        dictionary_cache_service.add_dictionary_source(dictionary_source: memory_source)
+      def with_dictionary_source(dictionary_source:)
+        dictionary_cache_service.add_dictionary_source(dictionary_source: dictionary_source)
+        # Only roll back after reserving a new key; a duplicate-key error must
+        # leave the original dictionary and its metadata untouched.
+        begin
+          yield
+        rescue StandardError
+          DictionaryKillerService.new(dictionary_key: dictionary_key, dictionary_cache: dictionary_cache,
+            dictionary_metadata: dictionary_metadata).execute
+          raise
+        end
       end
     end
   end

@@ -8,7 +8,7 @@ module LittleWeasel
     # A tag is a value that can be included as part of a DictionaryKey
     # object to make it unique across locales.
     #
-    # @examples
+    # @example Locale with a tag
     #
     #   en-US-<tag>
     #

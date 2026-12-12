@@ -99,16 +99,31 @@ module LittleWeasel
         end
       end
 
-      # This method resets the dictionary cache for the given key. This method
-      # is different from the .init class method in that ONLY the dictionary
-      # reference and dictionary specific to the given key is initialized.
+      # Removes this key's reference and deletes the dictionary only when its
+      # source has no remaining references. The shared cache Hash stays intact.
       def init
-        # TODO: Do not delete the dictionary if it is being pointed to by
-        # another dictionary reference.
+        id = dictionary_id
         dictionary_cache_hash = dictionary_cache[DICTIONARY_CACHE]
-        dictionary_cache_hash[DICTIONARIES]&.delete(dictionary_id)
         dictionary_cache_hash[DICTIONARY_REFERENCES]&.delete(key)
+        # Sources can be shared by several locale/tag keys.
+        dictionary_cache_hash[DICTIONARIES]&.delete(id) unless dictionary_referenced?(dictionary_id: id)
         self
+      end
+
+      # Checks source ownership independently of the key bound to this service.
+      def dictionary_referenced?(dictionary_id:)
+        return false unless dictionary_id
+
+        dictionary_cache[DICTIONARY_CACHE][DICTIONARY_REFERENCES].any? do |_key, reference|
+          reference[DICTIONARY_ID] == dictionary_id
+        end
+      end
+
+      # Used by detached? after an object's original key has been removed.
+      def dictionary_object_cached?(object:)
+        dictionary_cache[DICTIONARY_CACHE][DICTIONARIES].any? do |_id, dictionary|
+          dictionary[DICTIONARY_OBJECT].equal?(object)
+        end
       end
 
       # Returns true if the dictionary reference exists for the given key; false

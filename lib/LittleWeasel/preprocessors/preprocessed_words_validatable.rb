@@ -5,7 +5,7 @@ require_relative 'preprocessed_word_validatable'
 module LittleWeasel
   module Preprocessors
     # This module provides methods to validate preprocessed words types.
-    # rubocop: disable Layout/LineLength
+    # rubocop: disable-next Layout/LineLength
     module PreprocessedWordsValidatable
       module_function
 
@@ -23,6 +23,5 @@ module LittleWeasel
         "Argument preprocessed_words does not respond to: #{object.class}##{respond_to}"
       end
     end
-    # rubocop: enable Layout/LineLength
   end
 end

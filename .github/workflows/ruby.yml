@@ -1,17 +1,10 @@
-# This workflow uses actions that are not certified by GitHub.
-# They are provided by a third-party and are governed by
-# separate terms of service, privacy policy, and support
-# documentation.
-# This workflow will download a prebuilt Ruby version, install dependencies and run tests with Rake
-# For more information see: https://github.com/marketplace/actions/setup-ruby-jruby-and-truffleruby
-
 name: Ruby
 
 on:
   push:
-    branches: ["main"]
+    branches: [main]
   pull_request:
-    branches: ["main"]
+    branches: [main]
 
 permissions:
   contents: read
@@ -19,24 +12,28 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      TZ: America/New_York
     strategy:
+      fail-fast: false
       matrix:
-        # Use `rbenv install -l` and only use the latest stable
-        # version of ruby.
-        ruby-version: ["3.2.8", "3.3.8", "3.4.2"]
-
+        # Test the latest patch of every maintained CRuby series we support.
+        ruby-version: ["3.3", "3.4", "4.0"]
     steps:
-      - uses: actions/checkout@v3
-      - name: Set timezone
-        run: sudo timedatectl set-timezone 'America/New_York'
-      - name: Run a command
-        run: date
+      - uses: actions/checkout@v7
       - name: Set up Ruby
-        # To automatically get bug fixes and new Ruby versions for ruby/setup-ruby,
-        # see https://github.com/ruby/setup-ruby#versioning.
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby-version }}
-          bundler-cache: true # runs 'bundle install' and caches installed gems automatically
-      - name: Run tests
+          bundler-cache: true
+      - name: Run tests and lint
         run: bundle exec rake
+      - name: Audit dependencies
+        if: matrix.ruby-version == '4.0'
+        run: bundle exec bundle-audit check --update
+      - name: Check API documentation
+        if: matrix.ruby-version == '4.0'
+        run: bundle exec yard doc --no-output --no-save
+      - name: Build gem
+        if: matrix.ruby-version == '4.0'
+        run: gem build LittleWeasel.gemspec --output "$RUNNER_TEMP/LittleWeasel.gem"

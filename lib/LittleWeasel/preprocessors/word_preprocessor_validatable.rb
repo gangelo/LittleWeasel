@@ -3,7 +3,7 @@
 module LittleWeasel
   module Preprocessors
     # This module validates word preprocessor types.
-    # rubocop: disable Layout/LineLength
+    # rubocop: disable-next Layout/LineLength
     module WordPreprocessorValidatable
       module_function
 
@@ -35,6 +35,5 @@ module LittleWeasel
         "Argument word_preprocessor: does not respond to: #{object}#{respond_to}"
       end
     end
-    # rubocop: enable Layout/LineLength
   end
 end

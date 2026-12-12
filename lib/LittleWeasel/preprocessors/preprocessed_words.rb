@@ -23,17 +23,13 @@ module LittleWeasel
         # this is the case, #preprocessed_word may be different than
         # #original_word.
         def preprocessed?(preprocessed_words:)
-          # TODO: Do we need to check for preprocessors where
-          # #preprocessed? is true? or does preprocessed_words
-          # contain only preprocessed word objects where
-          # #preprocessed? is true?
-          preprocessed_words.present?
+          preprocessed_words.any?(&:preprocessed?)
         end
 
         def preprocessed_word(preprocessed_words:)
-          return unless preprocessed? preprocessed_words: preprocessed_words
-
-          preprocessed_words.max_by(&:preprocessor_order).preprocessed_word
+          applied_words = preprocessed_words.select(&:preprocessed?)
+          # Equal-order stages still run in sequence; prefer the last result.
+          applied_words.reverse_each.max_by(&:preprocessor_order)&.preprocessed_word
         end
       end
 

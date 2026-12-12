@@ -26,13 +26,7 @@ module LittleWeasel
       attr_accessor :current_bytesize, :dictionary
 
       def calculate_current_bytesize
-        dictionary.reduce(0) do |bytesize, word_and_found|
-          unless word_and_found.last
-            bytesize += word_and_found.first.bytesize
-            break unless bytesize < max_invalid_words_bytesize
-          end
-          bytesize
-        end
+        dictionary.sum { |word, valid| valid ? 0 : word.bytesize }
       end
 
       def build_return

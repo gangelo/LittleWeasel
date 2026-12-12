@@ -1,3 +1,26 @@
+### 7.0.0 2026-12-12
+
+* Breaking requirements
+  * Support CRuby 3.3, 3.4, and 4.0 (`>= 3.3, < 4.1`); remove Ruby 3.2 support.
+  * Require patched Active Support `>= 8.1.4.1, < 9.0`.
+* Bug fixes
+  * Preserve unrelated metadata when deleting a dictionary.
+  * Preserve shared dictionaries and metadata until the last cache reference is removed.
+  * Keep metadata refresh and detached-state reporting correct for surviving shared references.
+  * Pass words through disabled/nonmatching preprocessors and retain the final applied result,
+    including equal-order stages; report all-disabled chains as unprocessed.
+  * Return accurate invalid-word byte counts at and beyond the cache limit.
+  * Roll back failed dictionary creation without changing existing dictionaries, allowing retry.
+  * Correct the DictionaryKey constant in the benchmark task.
+* Development and security
+  * Refresh runtime and development dependencies, including Active Support, concurrent-ruby,
+    JSON, REXML, YARD, WEBrick, FactoryBot, RuboCop and its plugins, and benchmark-ips.
+  * Upgrade Bundler and debugger tooling for Ruby 4; remove SimpleCov and its unused dependencies.
+  * Test the latest patch releases of Ruby 3.3, 3.4, and 4.0 in GitHub Actions.
+  * Refresh checkout/CodeQL actions, correct CodeQL triggers to main, and add dependency,
+    API documentation, and package checks to CI.
+  * Add lifecycle, preprocessor pipeline, and cache-boundary regression specifications.
+
 ### 6.0.0 2025-07-09
 
 * Breaking changes
