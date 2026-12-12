@@ -23,11 +23,11 @@ module LittleWeasel
         # this is the case, #preprocessed_word may be different than
         # #original_word.
         def preprocessed?(preprocessed_words:)
-          preprocessed_words.any?(&:preprocessed?)
+          (preprocessed_words || []).any?(&:preprocessed?)
         end
 
         def preprocessed_word(preprocessed_words:)
-          applied_words = preprocessed_words.select(&:preprocessed?)
+          applied_words = (preprocessed_words || []).select(&:preprocessed?)
           # Equal-order stages still run in sequence; prefer the last result.
           applied_words.reverse_each.max_by(&:preprocessor_order)&.preprocessed_word
         end
