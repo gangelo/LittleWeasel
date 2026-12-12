@@ -1,5 +1,7 @@
 ### 7.0.0 2026-12-12
 
+[Published release and commit record](docs/RELEASES.md)
+
 * Breaking requirements
   * Support CRuby 3.3, 3.4, and 4.0 (`>= 3.3, < 4.1`); remove Ruby 3.2 support.
   * Require patched Active Support `>= 8.1.4.1, < 9.0`.
