@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    LittleWeasel (7.0.0)
+    LittleWeasel (7.0.1)
       activesupport (>= 8.1.4.1, < 9.0)
       observer (~> 0.1)
 

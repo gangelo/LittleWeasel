@@ -37,3 +37,6 @@ jobs:
       - name: Build gem
         if: matrix.ruby-version == '4.0'
         run: gem build LittleWeasel.gemspec --output "$RUNNER_TEMP/LittleWeasel.gem"
+      - name: Check repository and package privacy
+        if: matrix.ruby-version == '4.0'
+        run: ruby script/check_package.rb "$RUNNER_TEMP/LittleWeasel.gem"

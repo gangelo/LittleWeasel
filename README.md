@@ -24,6 +24,7 @@
   * [Rake Tasks](#rake-tasks)
   * [Installation](#installation)
   * [Development](#development)
+  * [Package contents](#package-contents)
   * [Releasing](#releasing)
   * [Contributing](#contributing)
   * [License](#license)
@@ -442,9 +443,18 @@ bundle exec yard doc --no-output --no-save
 
 The default Rake task runs the complete RSpec suite and RuboCop. CI also audits
 the lockfile, checks API documentation, builds the gem, and runs CodeQL.
-Development and release standards are in [the quality review guide](docs/ai/QUALITY_REVIEW.md).
 The README examples can also be exercised with the `word_results:*` and
 `block_results:*` Rake tasks listed above.
+
+## Package contents
+
+Published gems include only Ruby files under `lib/`, this README, the changelog,
+and the license. Editor state, internal development guidance, tests, CI files,
+and other development tooling remain outside the distributed package.
+
+After building a gem, run `ruby script/check_package.rb /path/to/LittleWeasel.gem`.
+This check rejects tracked private development files and unexpected archive contents.
+GitHub Actions runs it before a release can be qualified.
 
 ## Releasing
 

@@ -1,4 +1,14 @@
+### 7.0.1 (unreleased)
+
+* Packaging privacy
+  * Package only Ruby library files, README, changelog, and license.
+  * Remove local IDE configuration from version control and ignore editor state.
+  * Move internal development guidance outside the public repository.
+  * Check tracked files and the actual gem archive in CI to prevent recurrence.
+
 ### 7.0.0 2026-12-12
+
+[Published release and commit record](docs/RELEASES.md)
 
 * Breaking requirements
   * Support CRuby 3.3, 3.4, and 4.0 (`>= 3.3, < 4.1`); remove Ruby 3.2 support.
